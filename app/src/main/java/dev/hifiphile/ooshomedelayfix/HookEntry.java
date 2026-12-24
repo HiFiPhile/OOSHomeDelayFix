@@ -46,8 +46,8 @@ public final class HookEntry implements IXposedHookLoadPackage {
                             info.getLongVersionCode(), Build.VERSION.SDK_INT);
                     status((Build.VERSION.SDK_INT == 37 ? "COS17_VERSION_OK launcher=" : "SERIES_VERSION_OK launcher=") + info.versionName + " (" + info.getLongVersionCode() + ")");
                     if (Build.VERSION.SDK_INT == 37) {
-                        new Cos17Home(lp.classLoader, "17.5.4".equals(info.versionName)).install();
-                        status("ACTIVE: module=0.10.5-coloros17, launcher=" + info.versionName
+                        new Cos17Home(lp.classLoader, info.versionName).install();
+                        status("ACTIVE: module=0.10.6-coloros17, launcher=" + info.versionName
                                 + " (" + info.getLongVersionCode()
                                 + "), mode=direct-home, bindings=fixed, profile=cos17-" + info.versionName + ", specialCases=native");
                     } else install(lp.classLoader, info);
@@ -170,7 +170,7 @@ public final class HookEntry implements IXposedHookLoadPackage {
                     trace(p.thisObject, "FINISH_RECENTS_REQUESTED");
                 }
             }));
-            status("ACTIVE: module=0.10.5-coloros17, launcher=" + info.versionName + " (" + info.getLongVersionCode() + "), mode=direct-home, bindings=fixed, fallbackSpringSpeed=" + SpringParameters.SPEED + ", fadeCapMs=" + SpringParameters.FADE_MS + ", windowForcedCompletion=false, scrollHandoff=true, timingLimit=" + MAX_TRACES);
+            status("ACTIVE: module=0.10.6-coloros17, launcher=" + info.versionName + " (" + info.getLongVersionCode() + "), mode=direct-home, bindings=fixed, fallbackSpringSpeed=" + SpringParameters.SPEED + ", fadeCapMs=" + SpringParameters.FADE_MS + ", windowForcedCompletion=false, scrollHandoff=true, timingLimit=" + MAX_TRACES);
         } catch (Throwable error) {
             for (XC_MethodHook.Unhook hook : hooks) {
                 try { hook.unhook(); } catch (Throwable ignored) { }

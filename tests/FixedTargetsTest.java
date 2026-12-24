@@ -54,6 +54,14 @@ public final class FixedTargetsTest {
         reject(() -> FixedTargets.requireSupported(pkg,"17.3.12",170050004L,37),IllegalStateException.class);
         reject(() -> FixedTargets.requireSupported(pkg,"17.5.4",170050004L,36),IllegalStateException.class);
         reject(() -> FixedTargets.requireSupported("other.launcher","17.5.4",170050004L,37),IllegalStateException.class);
+        pass(() -> FixedTargets.requireSupported(pkg,"17.6.3",170060003L,37));
+        for (String name : new String[]{"17.6.2","17.6.4","17.6.3-beta","17.6.3.1"})
+            reject(() -> FixedTargets.requireSupported(pkg,name,170060003L,37),IllegalStateException.class);
+        reject(() -> FixedTargets.requireSupported(pkg,"17.6.3",170060004L,37),IllegalStateException.class);
+        reject(() -> FixedTargets.requireSupported(pkg,"17.6.3",170050004L,37),IllegalStateException.class);
+        reject(() -> FixedTargets.requireSupported(pkg,"17.5.4",170060003L,37),IllegalStateException.class);
+        reject(() -> FixedTargets.requireSupported(pkg,"17.6.3",170060003L,36),IllegalStateException.class);
+        reject(() -> FixedTargets.requireSupported("other.launcher","17.6.3",170060003L,37),IllegalStateException.class);
         pass(() -> FixedTargets.constructor(Host.class,long.class));
         reject(() -> FixedTargets.constructor(Host.class,int.class), NoSuchMethodException.class);
         pass(() -> FixedTargets.method(Host.class,"named",boolean.class,int.class));

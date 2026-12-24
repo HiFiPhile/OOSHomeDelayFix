@@ -1,0 +1,223 @@
+{
+  "sha256": "0e39d5edeb5211f172d388301bd56b2a263a00daa598b7f8f816ce510ddbb438",
+  "fields": [
+    {
+      "owner": "Lmp3;",
+      "name": "R3",
+      "type": "Ljp3;",
+      "static": false
+    },
+    {
+      "owner": "Lmp3;",
+      "name": "S3",
+      "type": "Z",
+      "static": false
+    },
+    {
+      "owner": "Lmp3;",
+      "name": "V3",
+      "type": "Z",
+      "static": false
+    },
+    {
+      "owner": "Li3;",
+      "name": "V",
+      "type": "Lk09;",
+      "static": false
+    },
+    {
+      "owner": "Li3;",
+      "name": "W",
+      "type": "Ld19;",
+      "static": false
+    },
+    {
+      "owner": "Li3;",
+      "name": "b0",
+      "type": "Lmq6;",
+      "static": false
+    },
+    {
+      "owner": "Li3;",
+      "name": "c0",
+      "type": "Z",
+      "static": false
+    },
+    {
+      "owner": "Li3;",
+      "name": "n0",
+      "type": "[Lapa;",
+      "static": false
+    },
+    {
+      "owner": "Li3;",
+      "name": "e1",
+      "type": "I",
+      "static": true
+    },
+    {
+      "owner": "Li3;",
+      "name": "b1",
+      "type": "I",
+      "static": true
+    },
+    {
+      "owner": "Li3;",
+      "name": "h1",
+      "type": "I",
+      "static": true
+    },
+    {
+      "owner": "Lcpa;",
+      "name": "y",
+      "type": "Z",
+      "static": false
+    },
+    {
+      "owner": "Lcpa;",
+      "name": "u",
+      "type": "[Ltb9;",
+      "static": false
+    },
+    {
+      "owner": "Lcom/oplus/quickstep/gesture/c;",
+      "name": "u2",
+      "type": "I",
+      "static": false
+    },
+    {
+      "owner": "Lk09;",
+      "name": "i",
+      "type": "Z",
+      "static": false
+    },
+    {
+      "owner": "Lmq6;",
+      "name": "e",
+      "type": "I",
+      "static": false
+    },
+    {
+      "owner": "Lhb9;",
+      "name": "b",
+      "type": "[Lfb9;",
+      "static": false
+    },
+    {
+      "owner": "Lfb9;",
+      "name": "p",
+      "type": "Z",
+      "static": false
+    },
+    {
+      "owner": "Lfb9;",
+      "name": "u",
+      "type": "Z",
+      "static": false
+    },
+    {
+      "owner": "Lfb9;",
+      "name": "o",
+      "type": "Landroid/app/ActivityManager$RunningTaskInfo;",
+      "static": false
+    },
+    {
+      "owner": "Lfb9;",
+      "name": "c",
+      "type": "I",
+      "static": false
+    },
+    {
+      "owner": "Lfb9;",
+      "name": "s",
+      "type": "I",
+      "static": false
+    },
+    {
+      "owner": "Lcom/android/quickstep/GestureState$GestureEndTarget;",
+      "name": "c",
+      "type": "Lcom/android/quickstep/GestureState$GestureEndTarget;",
+      "static": true
+    },
+    {
+      "owner": "Lcom/oplus/quickstep/gesture/c;",
+      "name": "c2",
+      "type": "Lcom/android/quickstep/GestureState$GestureEndTarget;",
+      "static": false
+    },
+    {
+      "owner": "Lwa7;",
+      "name": "y",
+      "type": "Z",
+      "static": true
+    }
+  ],
+  "methods": [
+    {
+      "owner": "Lcom/oplus/quickstep/gesture/c;",
+      "name": "C0",
+      "proto": "(FFJLandroid/view/animation/Interpolator;Lcom/android/quickstep/GestureState$GestureEndTarget;Landroid/graphics/PointF;ZZ)V",
+      "access": 17
+    },
+    {
+      "owner": "Lcom/oplus/quickstep/gesture/c;",
+      "name": "Z",
+      "proto": "(ZZ)V",
+      "access": 17
+    },
+    {
+      "owner": "Lcom/oplus/quickstep/gesture/c;",
+      "name": "e0",
+      "proto": "()V",
+      "access": 17
+    },
+    {
+      "owner": "Li3;",
+      "name": "l",
+      "proto": "()V",
+      "access": 17
+    },
+    {
+      "owner": "Lmp3;",
+      "name": "x",
+      "proto": "(Ljava/lang/Runnable;)V",
+      "access": 17
+    },
+    {
+      "owner": "Lmp3;",
+      "name": "M2",
+      "proto": "(Ljp3;Lfb9;)V",
+      "access": 17
+    },
+    {
+      "owner": "Lk09;",
+      "name": "g",
+      "proto": "(Ljava/lang/Runnable;ZZ)V",
+      "access": 17
+    },
+    {
+      "owner": "Lk09;",
+      "name": "h",
+      "proto": "(ZLjava/lang/Runnable;ZLcom/android/quickstep/GestureState$GestureEndTarget;Z)V",
+      "access": 17
+    },
+    {
+      "owner": "Le09;",
+      "name": "run",
+      "proto": "()V",
+      "access": 17
+    },
+    {
+      "owner": "Lcom/oplus/quickstep/gesture/c;",
+      "name": "D0",
+      "proto": "(FFJLandroid/view/animation/Interpolator;Lcom/android/quickstep/GestureState$GestureEndTarget;Landroid/graphics/PointF;ZZ)V",
+      "access": 17
+    }
+  ],
+  "parents": {
+    "Lmp3;": "Lcom/oplus/quickstep/gesture/c;",
+    "Lcom/oplus/quickstep/gesture/c;": "Li3;",
+    "Li3;": "Lcpa;",
+    "Ld19;": "Lhb9;"
+  }
+}

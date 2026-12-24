@@ -14,8 +14,10 @@ import java.util.WeakHashMap;
 final class Cos17Home {
     private final java.util.concurrent.atomic.AtomicLong generation = new java.util.concurrent.atomic.AtomicLong();
     private final Class<?> fallback;
-    private final boolean layout1754;
     private final String profile;
+    private final int layout;
+    /** 17.6.3 only: false while the launcher queues controller-finish requests. */
+    private final Field recentsStarted;
     private final Object homeTarget;
     private final Method animate, animateInternal, gestureStarted;
     private final Field overHome, canPip, canceled, split, options, handles, selectedTarget;
@@ -27,53 +29,54 @@ final class Cos17Home {
     private final Map<Object, Long> claimed = new WeakHashMap<>();
     private final Map<Object, Long> pending = new WeakHashMap<>();
 
-    Cos17Home(ClassLoader loader) throws Exception { this(loader, false); }
+    Cos17Home(ClassLoader loader) throws Exception { this(loader, "17.3.12"); }
 
-    Cos17Home(ClassLoader loader, boolean layout1754) throws Exception {
-        this.layout1754 = layout1754;
-        profile = layout1754 ? "17.5.4" : "17.3.12";
-        Class<?> abs = loader.loadClass(layout1754 ? "i3" : "com.android.quickstep.v0");
-        Class<?> base = loader.loadClass(layout1754 ? "com.oplus.quickstep.gesture.c" : "com.oplus.quickstep.gesture.a");
-        fallback = loader.loadClass(layout1754 ? "fo3" : "com.android.quickstep.k2");
-        Class<?> factory = loader.loadClass(layout1754 ? "co3" : "com.android.quickstep.k2$a");
-        Class<?> ctl = loader.loadClass(layout1754 ? "qz8" : "com.android.quickstep.m9");
-        Class<?> rt = loader.loadClass(layout1754 ? "h09" : "gi.a");
-        Class<?> remote = loader.loadClass(layout1754 ? "aa9" : "gi.c");
-        Class<?> all = loader.loadClass(layout1754 ? "ca9" : "gi.e");
-        Class<?> multi = loader.loadClass(layout1754 ? "xo6" : "com.android.quickstep.q4");
-        Class<?> logic = loader.loadClass(layout1754 ? "wna" : "com.android.quickstep.qa");
+    Cos17Home(ClassLoader loader, String version) throws Exception {
+        profile = version;
+        layout = java.util.Arrays.asList("17.3.12", "17.5.4", "17.6.3").indexOf(version);
+        if (layout < 0) throw new IllegalStateException("No ColorOS 17 layout for " + version);
+        Class<?> abs = loader.loadClass(pick("com.android.quickstep.v0", "i3", "i3"));
+        Class<?> base = loader.loadClass(pick("com.oplus.quickstep.gesture.a", "com.oplus.quickstep.gesture.c", "com.oplus.quickstep.gesture.c"));
+        fallback = loader.loadClass(pick("com.android.quickstep.k2", "fo3", "mp3"));
+        Class<?> factory = loader.loadClass(pick("com.android.quickstep.k2$a", "co3", "jp3"));
+        Class<?> ctl = loader.loadClass(pick("com.android.quickstep.m9", "qz8", "k09"));
+        Class<?> rt = loader.loadClass(pick("gi.a", "h09", "d19"));
+        Class<?> remote = loader.loadClass(pick("gi.c", "aa9", "fb9"));
+        Class<?> all = loader.loadClass(pick("gi.e", "ca9", "hb9"));
+        Class<?> multi = loader.loadClass(pick("com.android.quickstep.q4", "xo6", "mq6"));
+        Class<?> logic = loader.loadClass(pick("com.android.quickstep.qa", "wna", "cpa"));
         Class<?> end = loader.loadClass("com.android.quickstep.GestureState$GestureEndTarget");
         if (fallback.getSuperclass() != base || base.getSuperclass() != abs
                 || abs.getSuperclass() != logic || rt.getSuperclass() != all || !end.isEnum())
             throw new IllegalStateException("ColorOS 17 handler hierarchy mismatch");
-        homeTarget = staticField(end, layout1754 ? "c" : "a", end).get(null);
+        homeTarget = staticField(end, pick("a", "c", "c"), end).get(null);
         if (!(homeTarget instanceof Enum) || !"HOME".equals(((Enum<?>) homeTarget).name()))
             throw new IllegalStateException("ColorOS 17 HOME enum mismatch");
-        animate = HookEntry.method(base, layout1754 ? "C0" : "s", void.class, float.class, float.class,
+        animate = HookEntry.method(base, pick("s", "C0", "C0"), void.class, float.class, float.class,
                 long.class, android.view.animation.Interpolator.class, end,
                 android.graphics.PointF.class, boolean.class, boolean.class);
-        animateInternal = HookEntry.method(base, layout1754 ? "D0" : "t", void.class, float.class, float.class,
+        animateInternal = HookEntry.method(base, pick("t", "D0", "D0"), void.class, float.class, float.class,
                 long.class, android.view.animation.Interpolator.class, end,
                 android.graphics.PointF.class, boolean.class, boolean.class);
-        selectedTarget = field(base, layout1754 ? "Y1" : "S1", end);
-        gestureStarted = HookEntry.method(base, layout1754 ? "Z" : "G0", void.class, boolean.class, boolean.class);
-        overHome = field(fallback, layout1754 ? "O3" : "G3", boolean.class);
-        canPip = field(fallback, layout1754 ? "R3" : "J3", boolean.class);
-        canceled = field(abs, layout1754 ? "c0" : "W", boolean.class);
-        split = field(logic, layout1754 ? "y" : "s", boolean.class);
-        options = field(base, layout1754 ? "q2" : "k2", int.class);
-        handles = field(logic, layout1754 ? "u" : "o", Array.newInstance(loader.loadClass(layout1754 ? "na9" : "com.android.quickstep.ea$a"), 0).getClass());
-        cancel = HookEntry.method(abs, layout1754 ? "l" : "y", void.class);
-        reset = HookEntry.method(base, layout1754 ? "e0" : "S0", void.class);
-        controllerFinish = layout1754
+        selectedTarget = field(base, pick("S1", "Y1", "c2"), end);
+        gestureStarted = HookEntry.method(base, pick("G0", "Z", "Z"), void.class, boolean.class, boolean.class);
+        overHome = field(fallback, pick("G3", "O3", "S3"), boolean.class);
+        canPip = field(fallback, pick("J3", "R3", "V3"), boolean.class);
+        canceled = field(abs, pick("W", "c0", "c0"), boolean.class);
+        split = field(logic, pick("s", "y", "y"), boolean.class);
+        options = field(base, pick("k2", "q2", "u2"), int.class);
+        handles = field(logic, pick("o", "u", "u"), Array.newInstance(loader.loadClass(pick("com.android.quickstep.ea$a", "na9", "tb9")), 0).getClass());
+        cancel = HookEntry.method(abs, pick("y", "l", "l"), void.class);
+        reset = HookEntry.method(base, pick("S0", "e0", "e0"), void.class);
+        controllerFinish = layout > 0
                 ? HookEntry.method(ctl, "g", void.class, Runnable.class, boolean.class, boolean.class)
                 : HookEntry.method(ctl, "i", void.class, boolean.class, boolean.class, Runnable.class);
         // Previously optional observations become mandatory for direct-home execution.
-        finish = HookEntry.method(fallback, layout1754 ? "x" : "I", void.class, Runnable.class);
-        startHome = HookEntry.method(fallback, layout1754 ? "L2" : "e4", void.class, factory, remote);
-        controller = field(abs, layout1754 ? "V" : "P", ctl);
+        finish = HookEntry.method(fallback, pick("I", "x", "x"), void.class, Runnable.class);
+        startHome = HookEntry.method(fallback, pick("e4", "L2", "M2"), void.class, factory, remote);
+        controller = field(abs, pick("P", "V", "V"), ctl);
         finishRequested = field(ctl, "i", boolean.class);
-        targets = field(abs, layout1754 ? "W" : "Q", rt);
+        targets = field(abs, pick("Q", "W", "W"), rt);
         apps = field(all, "b", Array.newInstance(remote, 0).getClass());
         allowPip = field(remote, "p", boolean.class);
         flexible = field(remote, "u", boolean.class);
@@ -84,19 +87,25 @@ final class Cos17Home {
         pipParams.setAccessible(true);
         mode = field(remote, "c", int.class);
         activityType = field(remote, "s", int.class);
-        runningWindows = field(abs, layout1754 ? "n0" : "h0", Array.newInstance(loader.loadClass(layout1754 ? "una" : "com.android.quickstep.qa$b"), 0).getClass());
-        activeFactory = field(fallback, layout1754 ? "N3" : "F3", factory);
-        handlerState = field(abs, layout1754 ? "b0" : "V", multi);
+        runningWindows = field(abs, pick("h0", "n0", "n0"), Array.newInstance(loader.loadClass(pick("com.android.quickstep.qa$b", "una", "apa")), 0).getClass());
+        activeFactory = field(fallback, pick("F3", "N3", "R3"), factory);
+        handlerState = field(abs, pick("V", "b0", "b0"), multi);
         stateValue = field(multi, "e", int.class);
-        invalidFlag = staticField(abs, layout1754 ? "c1" : "X0", int.class).getInt(null);
-        receivedFlag = staticField(abs, layout1754 ? "Z0" : "U0", int.class).getInt(null);
-        completedFlag = staticField(abs, layout1754 ? "f1" : "a1", int.class).getInt(null);
+        invalidFlag = staticField(abs, pick("X0", "c1", "e1"), int.class).getInt(null);
+        receivedFlag = staticField(abs, pick("U0", "Z0", "b1"), int.class).getInt(null);
+        recentsStarted = layout == 2 ? staticField(loader.loadClass("wa7"), "y", boolean.class) : null;
+        completedFlag = staticField(abs, pick("a1", "f1", "h1"), int.class).getInt(null);
         if (Integer.bitCount(completedFlag) != 1 || completedFlag == invalidFlag || completedFlag == receivedFlag
                 || Integer.bitCount(invalidFlag) != 1 || Integer.bitCount(receivedFlag) != 1 || invalidFlag == receivedFlag)
             throw new IllegalStateException("Invalid direct-home state flags");
     }
 
-    // Only the reviewed 17.3.12 and 17.5.4 layouts. No method enumeration or runtime APK reading.
+    /** Fixed member name for the selected layout: 17.3.12, 17.5.4, 17.6.3. */
+    private String pick(String v17312, String v1754, String v1763) {
+        return layout == 0 ? v17312 : layout == 1 ? v1754 : v1763;
+    }
+
+    // Only the reviewed 17.3.12, 17.5.4 and 17.6.3 layouts. No method enumeration or runtime APK reading.
     void install() throws Throwable {
         java.util.ArrayList<de.robv.android.xposed.XC_MethodHook.Unhook> hooks = new java.util.ArrayList<>();
         try {
@@ -188,6 +197,10 @@ final class Cos17Home {
             int flags = stateValue.getInt(handlerState.get(owner));
             if (ctl == null) return skip(owner, "controller_missing");
             if (finishRequested.getBoolean(ctl)) return skip(owner, "controller_finishing");
+            // 17.6.3 queues finish requests until Recents really starts and may drop that queue
+            // on cleanup. Never cancel the gesture for a callback that might not arrive.
+            if (recentsStarted != null && !recentsStarted.getBoolean(null))
+                return skip(owner, "recents_start_pending");
             if ((flags & invalidFlag) != 0) return skip(owner, "handler_invalidated");
             if ((flags & receivedFlag) == 0) return skip(owner, "controller_not_received");
             if ((flags & completedFlag) == 0) return skip(owner, "gesture_not_completed");
@@ -221,7 +234,7 @@ final class Cos17Home {
             public void cancel() throws Exception { cancel.invoke(owner); }
             public void finish(Runnable done) throws Exception { finish.invoke(owner, done); }
             public void finishController(Runnable done) throws Exception {
-                if (layout1754) controllerFinish.invoke(ctl, done, false, true);
+                if (layout > 0) controllerFinish.invoke(ctl, done, false, true);
                 else controllerFinish.invoke(ctl, false, true, done);
             }
             public void post(Runnable action) {

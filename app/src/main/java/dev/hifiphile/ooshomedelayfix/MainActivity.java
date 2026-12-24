@@ -60,8 +60,8 @@ public final class MainActivity extends Activity {
             return insets;
         });
         text(body, "OOS Home Delay Fix", 27, INK, true);
-        text(body, "v0.10.5  ·  Status & diagnostics", 14, MUTED, false);
-        text(body, "Android 16: 16.6.x · Android 17: 17.3.12 / 17.5.4", 14, MUTED, false);
+        text(body, "v0.10.6  ·  Status & diagnostics", 14, MUTED, false);
+        text(body, "Android 16: 16.6.x · Android 17: 17.3.12 / 17.5.4 / 17.6.3", 14, MUTED, false);
         try {
             PackageInfo p = getPackageManager().getPackageInfo("com.android.launcher", 0);
             installed = "Launcher " + p.versionName + " (" + p.getLongVersionCode() + ")";

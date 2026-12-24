@@ -8,8 +8,8 @@ from androguard.core.dex import DEX
 module=sys.argv[1]
 apk = APK(module)
 assert apk.get_package() == 'dev.hifiphile.ooshomedelayfix'
-assert apk.get_androidversion_code() == '20'
-assert apk.get_androidversion_name() == '0.10.5-coloros17'
+assert apk.get_androidversion_code() == '21'
+assert apk.get_androidversion_name() == '0.10.6-coloros17'
 assert apk.get_target_sdk_version() == '35'
 assert apk.get_min_sdk_version() == '35'
 assert not apk.get_permissions(), apk.get_permissions()

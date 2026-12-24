@@ -1,7 +1,18 @@
-# OOS Home Delay Fix — 0.10.5-coloros17
+# OOS Home Delay Fix — 0.10.6-coloros17
 
 LSPosed module for OxygenOS 16 / Android 16 and the reviewed ColorOS 17 / Android 17 launcher, scoped to System Launcher
 (`com.android.launcher`), with a third-party default launcher such as Smart Launcher.
+
+## Changes in 0.10.6
+
+Adds fixed bindings for System Launcher **17.6.3 (170060003)** on Android 17, as a
+third reviewed layout. The Direct Home sequence and existing layouts are unchanged.
+
+17.6.3 can queue a controller-finish request until Recents has really started, and
+may drop that queue during cleanup. On this version Direct Home therefore leaves the
+gesture native while the start is pending (`DIRECT_HOME_SKIPPED recents_start_pending`)
+and re-checks at the existing deferred retry. Desktop checks passed; the 17.6.3
+update needs confirmation on a phone.
 
 ## Changes in 0.10.5
 
@@ -60,9 +71,10 @@ Fixed layouts are provided for these exact `com.android.launcher` releases:
 | --- | --- | --- |
 | 17.3.12 | 170030012 | 37 |
 | 17.5.4 | 170050004 | 37 |
+| 17.6.3 | 170060003 | 37 |
 
-Both use the shared Direct Home logic with version-specific class, field and method
-bindings. The 17.5.4 APK declares minimum SDK 36 and target SDK 37; this release keeps
+All use the shared Direct Home logic with version-specific class, field and method
+bindings. The 17.5.4 and 17.6.3 APKs declare minimum SDK 36 and target SDK 37; this release keeps
 the existing Android 17-only gate for 17.x because Android 16 behavior is unverified.
 Other 17.x versions remain inactive until their APKs are reviewed. Version metadata
 and member checks are not an APK hash check inside the module.
@@ -74,7 +86,7 @@ ineligible cases retain **unmodified native ColorOS 17 animation**. The OxygenOS
 fallback spring/scroll tuning is not installed on ColorOS 17.
 
 Desktop checks pass for the reviewed APK and adapter fixtures. Earlier builds have
-user-reported success with some native fallbacks. **The 17.5.4 layout and retained PiP guard need device confirmation.** The native finish callback is the launcher's
+user-reported success with some native fallbacks. **The 17.5.4 and 17.6.3 layouts and retained PiP guard need device confirmation.** The native finish callback is the launcher's
 completion signal; it does not measure Home's first drawn frame or prove that a
 shell transition has visibly finished.
 
@@ -133,11 +145,11 @@ and timing still need device testing. The existing Direct Home sequence is share
 
 ## Install and update
 
-1. Install `OOSHomeDelayFix-0.10.5-coloros17.apk` over the existing hifiphile release.
+1. Install `OOSHomeDelayFix-0.10.6-coloros17.apk` over the existing hifiphile release.
 2. Enable it in LSPosed, scoped only to System Launcher (`com.android.launcher`).
 3. Keep your preferred third-party launcher as the default Home app and reboot.
 4. Open the module to check its live status. A supported version logs
-   `SERIES_VERSION_OK` (16.x) or `COS17_VERSION_OK` (17.3.12 or 17.5.4); successful hook installation reports `ACTIVE` with
+   `SERIES_VERSION_OK` (16.x) or `COS17_VERSION_OK` (17.3.12, 17.5.4 or 17.6.3); successful hook installation reports `ACTIVE` with
    `bindings=fixed`.
 
 Keep only one Home Delay Fix module enabled. Disable the module and reboot to
@@ -187,7 +199,7 @@ python3 scripts/build.py \
   --keystore /private/path/hifiphile-release.p12 \
   --ks-pass-file /private/path/release-password.txt \
   --ks-alias ooshomedelayfix \
-  --output /path/to/OOSHomeDelayFix-0.10.5-coloros17.apk
+  --output /path/to/OOSHomeDelayFix-0.10.6-coloros17.apk
 ```
 
 Keep the release keystore, alias and password privately for future updates. The
@@ -198,13 +210,16 @@ signing backup. Review any new debug reports before sharing them.
 
 ## Validation
 
-- `scripts/test_cos17.py` and `scripts/test_cos1754.py`: both production ColorOS 17 layouts, native argument order,
+- `scripts/test_cos17.py`, `scripts/test_cos1754.py` and `scripts/test_cos1763.py`: all production ColorOS 17 layouts, native argument order,
   duplicate/stale callbacks, eligibility guards and partial-install rollback.
 - `scripts/verify_cos17.py launcher.apk module.apk`: reviewed 17.3.12 APK hash,
   exact fields/methods, native cleanup/finish/launch call edges and module packaging.
 - `scripts/verify_cos1754.py launcher.apk module.apk`: reviewed 17.5.4 APK hash,
   exact fields/methods, deferred retry and native cleanup/finish/launch call edges.
-- `scripts/test_fixed_targets.py`: production 16.6.x and both exact 17.x gates and reflection;
+- `scripts/verify_cos1763.py launcher.apk module.apk`: reviewed 17.6.3 APK hash,
+  exact fields/methods, named state flags, queued-finish path and native
+  cleanup/finish/launch call edges.
+- `scripts/test_fixed_targets.py`: production 16.6.x and all exact 17.x gates and reflection;
   rejects other series/malformed versions, unsupported SDKs, renamed/missing methods,
   wrong types and static/native/abstract methods.
 - `scripts/test_direct_home.py`: actual Direct Home adapter and sequencing with
@@ -220,7 +235,7 @@ signing backup. Review any new debug reports before sharing them.
   classes/APK scanning/method enumeration, and constrained mutations. This
   desktop verifier is not included in the installed APK.
 
-`tests/fixed-members.json`, `tests/cos17-members.json` and `tests/cos1754-members.json` contain exact names/descriptors for offline validation,
+`tests/fixed-members.json`, `tests/cos17-members.json`, `tests/cos1754-members.json` and `tests/cos1763-members.json` contain exact names/descriptors for offline validation,
 not reference fingerprints or discovery rules. The older spring model test remains
 available for maintainers with a local decompilation. See `docs/validation.txt`
 for this release's results. There is no connected phone/emulator; static and JVM

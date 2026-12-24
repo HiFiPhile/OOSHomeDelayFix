@@ -37,7 +37,7 @@ jobs:
       # test_spring_model.py is excluded: it needs a local vendor decompilation.
       - name: Run tests
         run: |
-          for name in fixed_targets direct_home cos17 cos1754 handoff status; do
+          for name in fixed_targets direct_home cos17 cos1754 cos1763 handoff status; do
             echo "::group::test_$name"
             python3 "scripts/test_$name.py"
             echo "::endgroup::"

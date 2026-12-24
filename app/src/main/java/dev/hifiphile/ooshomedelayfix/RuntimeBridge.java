@@ -11,7 +11,7 @@ import java.util.UUID;
 
 /** Provider IPC stays on a worker, never in animation callbacks. */
 final class RuntimeBridge {
-    static final String VERSION = "0.10.5-coloros17";
+    static final String VERSION = "0.10.6-coloros17";
     private static final LogBuffer LOG = new LogBuffer();
     private static final String SESSION = UUID.randomUUID().toString();
     private static volatile String state = "CHECKING", message = "Checking launcher compatibility…", launcher = "Unknown";

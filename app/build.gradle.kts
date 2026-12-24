@@ -6,8 +6,8 @@ android {
         applicationId = "dev.hifiphile.ooshomedelayfix"
         minSdk = 35
         targetSdk = 35
-        versionCode = 20
-        versionName = "0.10.5-coloros17"
+        versionCode = 21
+        versionName = "0.10.6-coloros17"
     }
     buildTypes { release { isMinifyEnabled = false } }
     compileOptions {

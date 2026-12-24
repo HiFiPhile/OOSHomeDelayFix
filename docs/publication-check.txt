@@ -1,4 +1,4 @@
-Publication privacy check — 0.10.5-coloros17
+Publication privacy check — 0.10.6-coloros17
 
 Public identity: dev.hifiphile.ooshomedelayfix; certificate CN=hifiphile.
 The former personal namespace and country metadata were removed. Documentation
