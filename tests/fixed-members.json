@@ -1,0 +1,176 @@
+[
+  {
+    "owner": "Lcom/android/launcher3/util/OverScroller$SplineOverScroller;",
+    "name": "finish",
+    "proto": "()V",
+    "access": 1
+  },
+  {
+    "owner": "Lcom/android/launcher3/util/OverScroller;",
+    "name": "abortAnimation",
+    "proto": "()V",
+    "access": 1
+  },
+  {
+    "owner": "Lcom/android/quickstep/AbsSwipeUpHandler;",
+    "name": "finishCurrentTransitionToHome",
+    "proto": "()V",
+    "access": 1
+  },
+  {
+    "owner": "Lcom/android/quickstep/AbsSwipeUpHandler;",
+    "name": "onSettledOnEndTarget",
+    "proto": "()V",
+    "access": 1
+  },
+  {
+    "owner": "Lcom/android/quickstep/FallbackSwipeHandler$FallbackHomeAnimationFactory;",
+    "name": "<init>",
+    "proto": "(Lcom/android/quickstep/FallbackSwipeHandler;J)V",
+    "access": 65537
+  },
+  {
+    "owner": "Lcom/android/quickstep/FallbackSwipeHandler$FallbackHomeAnimationFactory;",
+    "name": "handleHomeTaskAppeared",
+    "proto": "([Lcom/android/systemui/shared/system/RemoteAnimationTargetCompat;)Z",
+    "access": 1
+  },
+  {
+    "owner": "Lcom/android/quickstep/FallbackSwipeHandler$FallbackHomeAnimationFactory;",
+    "name": "onRectAnimationEnd",
+    "proto": "()V",
+    "access": 2
+  },
+  {
+    "owner": "Lcom/android/quickstep/FallbackSwipeHandler$FallbackHomeAnimationFactory;",
+    "name": "playAtomicAnimation",
+    "proto": "(F)V",
+    "access": 1
+  },
+  {
+    "owner": "Lcom/android/quickstep/FallbackSwipeHandler;",
+    "name": "finishRecentsControllerToHome",
+    "proto": "(Ljava/lang/Runnable;)V",
+    "access": 1
+  },
+  {
+    "owner": "Lcom/android/quickstep/FallbackSwipeHandler;",
+    "name": "startHomeIntent",
+    "proto": "(Lcom/android/quickstep/FallbackSwipeHandler$FallbackHomeAnimationFactory;Lcom/android/systemui/shared/system/RemoteAnimationTargetCompat;)V",
+    "access": 2
+  },
+  {
+    "owner": "Lcom/android/quickstep/MultiStateCallback;",
+    "name": "clearState",
+    "proto": "(I)V",
+    "access": 1
+  },
+  {
+    "owner": "Lcom/android/quickstep/MultiStateCallback;",
+    "name": "setState",
+    "proto": "(I)V",
+    "access": 1
+  },
+  {
+    "owner": "Lcom/android/quickstep/util/animation/CustomRectFSpringAnim;",
+    "name": "initAllAnimations",
+    "proto": "()V",
+    "access": 18
+  },
+  {
+    "owner": "Lcom/android/quickstep/views/OplusRecentsViewImpl;",
+    "name": "onPageEndTransition",
+    "proto": "()V",
+    "access": 1
+  },
+  {
+    "owner": "Lcom/android/quickstep/views/OplusRecentsViewImpl;",
+    "name": "pageEndTransition",
+    "proto": "()V",
+    "access": 1
+  },
+  {
+    "owner": "Lcom/android/quickstep/views/RecentsView;",
+    "name": "onPageEndTransition",
+    "proto": "()V",
+    "access": 1
+  },
+  {
+    "owner": "Lcom/oplus/quickstep/gesture/OplusBaseSwipeUpHandler;",
+    "name": "animateToProgress",
+    "proto": "(FFJLandroid/view/animation/Interpolator;Lcom/android/quickstep/GestureState$GestureEndTarget;Landroid/graphics/PointF;ZZ)V",
+    "access": 1
+  },
+  {
+    "owner": "Lcom/oplus/quickstep/gesture/OplusBaseSwipeUpHandler;",
+    "name": "createAppToHomeAnimation",
+    "proto": "(FLandroid/graphics/PointF;Lcom/android/quickstep/SwipeUpAnimationLogic$HomeAnimationFactory;Z)Lcom/android/quickstep/util/animation/CustomRectFSpringAnim;",
+    "access": 18
+  },
+  {
+    "owner": "Lcom/oplus/quickstep/gesture/OplusBaseSwipeUpHandler;",
+    "name": "onGestureStarted",
+    "proto": "(ZZ)V",
+    "access": 1
+  },
+  {
+    "owner": "Lcom/oplus/quickstep/gesture/OplusBaseSwipeUpHandler;",
+    "name": "onWindowAnimationEnd",
+    "proto": "(I)V",
+    "access": 1
+  },
+  {
+    "owner": "Lcom/oplus/quickstep/gesture/OplusBaseSwipeUpHandler;",
+    "name": "onWindowAnimationStart",
+    "proto": "()V",
+    "access": 1
+  },
+  {
+    "owner": "Lcom/oplus/quickstep/gesture/OplusBaseSwipeUpHandler;",
+    "name": "resetPageScrollState",
+    "proto": "()V",
+    "access": 18
+  },
+  {
+    "owner": "Lcom/oplus/quickstep/views/StackPagedViewEx;",
+    "name": "abortScrollerAnimation",
+    "proto": "(Z)V",
+    "access": 17
+  },
+  {
+    "owner": "Lcom/oplus/quickstep/views/StackPagedViewEx;",
+    "name": "onPageEndTransition",
+    "proto": "()V",
+    "access": 1
+  },
+  {
+    "owner": "Lcom/oplus/quickstep/views/StackPagedViewEx;",
+    "name": "pageEndTransition",
+    "proto": "()V",
+    "access": 1
+  },
+  {
+    "owner": "Lcom/android/quickstep/AbsSwipeUpHandler;",
+    "name": "cancelCurrentAnimation",
+    "proto": "()V",
+    "access": 1
+  },
+  {
+    "owner": "Lcom/android/quickstep/AbsSwipeUpHandler;",
+    "name": "reset",
+    "proto": "()V",
+    "access": 1
+  },
+  {
+    "owner": "Lcom/android/quickstep/RecentsAnimationController;",
+    "name": "finish",
+    "proto": "(ZLjava/lang/Runnable;Z)V",
+    "access": 1
+  },
+  {
+    "owner": "Lcom/oplus/quickstep/gesture/OplusBaseSwipeUpHandler;",
+    "name": "reset",
+    "proto": "()V",
+    "access": 1
+  }
+]

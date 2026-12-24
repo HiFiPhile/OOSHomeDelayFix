@@ -1,0 +1,18 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <queries><package android:name="com.android.launcher" /></queries>
+    <application android:label="OOS Home Delay Fix" android:allowBackup="false"
+        android:supportsRtl="true" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <meta-data android:name="xposedmodule" android:value="true" />
+        <meta-data android:name="xposedminversion" android:value="82" />
+        <meta-data android:name="xposeddescription"
+            android:value="Fixed-version OxygenOS 16 / ColorOS 17 home gesture fix with live status and optional debug logs. Scope: System Launcher only." />
+        <meta-data android:name="xposedscope" android:resource="@array/xposed_scope" />
+        <provider android:name=".StatusProvider" android:authorities="dev.hifiphile.ooshomedelayfix.status" android:exported="true" android:grantUriPermissions="false" />
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

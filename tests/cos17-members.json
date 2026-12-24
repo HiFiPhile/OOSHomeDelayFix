@@ -1,0 +1,223 @@
+{
+  "sha256": "b0343da68d417f91f1557407e3c3da01dd9ec1772659229a08576dbfd8f90003",
+  "fields": [
+    {
+      "owner": "Lcom/android/quickstep/k2;",
+      "name": "F3",
+      "type": "Lcom/android/quickstep/k2$a;",
+      "static": false
+    },
+    {
+      "owner": "Lcom/android/quickstep/k2;",
+      "name": "G3",
+      "type": "Z",
+      "static": false
+    },
+    {
+      "owner": "Lcom/android/quickstep/k2;",
+      "name": "J3",
+      "type": "Z",
+      "static": false
+    },
+    {
+      "owner": "Lcom/android/quickstep/v0;",
+      "name": "P",
+      "type": "Lcom/android/quickstep/m9;",
+      "static": false
+    },
+    {
+      "owner": "Lcom/android/quickstep/v0;",
+      "name": "Q",
+      "type": "Lgi/a;",
+      "static": false
+    },
+    {
+      "owner": "Lcom/android/quickstep/v0;",
+      "name": "V",
+      "type": "Lcom/android/quickstep/q4;",
+      "static": false
+    },
+    {
+      "owner": "Lcom/android/quickstep/v0;",
+      "name": "W",
+      "type": "Z",
+      "static": false
+    },
+    {
+      "owner": "Lcom/android/quickstep/v0;",
+      "name": "h0",
+      "type": "[Lcom/android/quickstep/qa$b;",
+      "static": false
+    },
+    {
+      "owner": "Lcom/android/quickstep/v0;",
+      "name": "X0",
+      "type": "I",
+      "static": true
+    },
+    {
+      "owner": "Lcom/android/quickstep/v0;",
+      "name": "U0",
+      "type": "I",
+      "static": true
+    },
+    {
+      "owner": "Lcom/android/quickstep/v0;",
+      "name": "a1",
+      "type": "I",
+      "static": true
+    },
+    {
+      "owner": "Lcom/android/quickstep/qa;",
+      "name": "s",
+      "type": "Z",
+      "static": false
+    },
+    {
+      "owner": "Lcom/android/quickstep/qa;",
+      "name": "o",
+      "type": "[Lcom/android/quickstep/ea$a;",
+      "static": false
+    },
+    {
+      "owner": "Lcom/oplus/quickstep/gesture/a;",
+      "name": "k2",
+      "type": "I",
+      "static": false
+    },
+    {
+      "owner": "Lcom/android/quickstep/m9;",
+      "name": "i",
+      "type": "Z",
+      "static": false
+    },
+    {
+      "owner": "Lcom/android/quickstep/q4;",
+      "name": "e",
+      "type": "I",
+      "static": false
+    },
+    {
+      "owner": "Lgi/e;",
+      "name": "b",
+      "type": "[Lgi/c;",
+      "static": false
+    },
+    {
+      "owner": "Lgi/c;",
+      "name": "p",
+      "type": "Z",
+      "static": false
+    },
+    {
+      "owner": "Lgi/c;",
+      "name": "u",
+      "type": "Z",
+      "static": false
+    },
+    {
+      "owner": "Lgi/c;",
+      "name": "o",
+      "type": "Landroid/app/ActivityManager$RunningTaskInfo;",
+      "static": false
+    },
+    {
+      "owner": "Lgi/c;",
+      "name": "c",
+      "type": "I",
+      "static": false
+    },
+    {
+      "owner": "Lgi/c;",
+      "name": "s",
+      "type": "I",
+      "static": false
+    },
+    {
+      "owner": "Lcom/android/quickstep/GestureState$GestureEndTarget;",
+      "name": "a",
+      "type": "Lcom/android/quickstep/GestureState$GestureEndTarget;",
+      "static": true
+    },
+    {
+      "owner": "Lcom/oplus/quickstep/gesture/a;",
+      "name": "S1",
+      "type": "Lcom/android/quickstep/GestureState$GestureEndTarget;",
+      "static": false
+    }
+  ],
+  "methods": [
+    {
+      "owner": "Lcom/oplus/quickstep/gesture/a;",
+      "name": "s",
+      "proto": "(FFJLandroid/view/animation/Interpolator;Lcom/android/quickstep/GestureState$GestureEndTarget;Landroid/graphics/PointF;ZZ)V",
+      "access": 17
+    },
+    {
+      "owner": "Lcom/oplus/quickstep/gesture/a;",
+      "name": "G0",
+      "proto": "(ZZ)V",
+      "access": 17
+    },
+    {
+      "owner": "Lcom/oplus/quickstep/gesture/a;",
+      "name": "S0",
+      "proto": "()V",
+      "access": 17
+    },
+    {
+      "owner": "Lcom/android/quickstep/v0;",
+      "name": "y",
+      "proto": "()V",
+      "access": 17
+    },
+    {
+      "owner": "Lcom/android/quickstep/v0;",
+      "name": "S0",
+      "proto": "()V",
+      "access": 1
+    },
+    {
+      "owner": "Lcom/android/quickstep/k2;",
+      "name": "I",
+      "proto": "(Ljava/lang/Runnable;)V",
+      "access": 17
+    },
+    {
+      "owner": "Lcom/android/quickstep/k2;",
+      "name": "e4",
+      "proto": "(Lcom/android/quickstep/k2$a;Lgi/c;)V",
+      "access": 17
+    },
+    {
+      "owner": "Lcom/android/quickstep/m9;",
+      "name": "i",
+      "proto": "(ZZLjava/lang/Runnable;)V",
+      "access": 17
+    },
+    {
+      "owner": "Lcom/android/quickstep/m9;",
+      "name": "m",
+      "proto": "(ZLjava/lang/Runnable;ZLcom/android/quickstep/GestureState$GestureEndTarget;Z)V",
+      "access": 17
+    },
+    {
+      "owner": "Lcom/android/quickstep/g9;",
+      "name": "run",
+      "proto": "()V",
+      "access": 17
+    },
+    {
+      "owner": "Lcom/oplus/quickstep/gesture/a;",
+      "name": "t",
+      "proto": "(FFJLandroid/view/animation/Interpolator;Lcom/android/quickstep/GestureState$GestureEndTarget;Landroid/graphics/PointF;ZZ)V",
+      "access": 17
+    }
+  ],
+  "parents": {
+    "Lcom/android/quickstep/k2;": "Lcom/oplus/quickstep/gesture/a;",
+    "Lcom/oplus/quickstep/gesture/a;": "Lcom/android/quickstep/v0;",
+    "Lcom/android/quickstep/v0;": "Lcom/android/quickstep/qa;",
+    "Lgi/a;": "Lgi/e;"
+  }
+}

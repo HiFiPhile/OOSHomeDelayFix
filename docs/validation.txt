@@ -1,0 +1,33 @@
+OOS Home Delay Fix 0.10.5-coloros17 (versionCode 20)
+
+Added exact launcher 17.5.4 / 170050004 on Android SDK 37.
+Separate fixed member layout; shared Direct Home behavior remains unchanged.
+Retained exact 17.3.12 / 170030012 on SDK 37 and numeric 16.6.x on SDK 36.
+No runtime method discovery or broader 17.x acceptance.
+
+PASS: 104 production 17.3.12 adapter fixture checks.
+PASS: 104 production 17.5.4 adapter fixture checks, including the reordered
+      finish arguments, PiP guards, deferred retry, duplicate/stale callbacks,
+      failure recovery and partial-hook rollback.
+PASS: 85 fixed-target gate/signature checks, including wrong version/code/SDK.
+PASS: 62 Android 16 Direct Home adapter and sequence checks.
+PASS: 29 status/bridge checks.
+PASS: reviewed 17.3.12 APK hash/metadata, 24 fields, 11 methods and native edges.
+PASS: reviewed 17.5.4 APK hash/metadata, 24 fields, 10 methods, hierarchy,
+      HOME enum, deferred animation edges and native cleanup/finish/launch edges.
+      Reset and remote-target cleanup were inlined by the vendor in this layout.
+PASS: final APK packaging/entrypoint, no permissions, no runtime discovery,
+      constrained reflection/hook operations and signature verification.
+
+Package: dev.hifiphile.ooshomedelayfix
+Certificate SHA-256: c1ec35265e5e75e31a2a31815424ae17aba646b7321fe52c9952a0a2c93fb041
+VersionCode: 20 > 19
+APK SHA-256: 9c2b5136483e37431ac867c86d7126b53cd1d045ce1042c02bdd3ce02bc603c0
+Reviewed 17.5.4 APK SHA-256:
+356a94579919753d057ccada9e68d3d37179bdfc9dc2ab2df51eed4a9f379e1f
+
+NOT TESTED: this build on a physical phone, actual PiP/floating-window behavior,
+visual latency, LSPosed injection or Android compositor cleanup.
+The native finish callback and logged Home request do not measure first frame.
+17.5.4 declares minimum SDK 36; the module intentionally permits it only on SDK 37.
+JVM vendor fixtures and offline APK inspection do not establish device behavior.

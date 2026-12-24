@@ -1,0 +1,15 @@
+.gradle/
+.idea/
+build/
+app/build/
+local.properties
+*.jks
+*.keystore
+
+# Signing material must stay private.
+*.p12
+*.pfx
+*.jks
+*.keystore
+*password*.txt
+*PRIVATE*signing*

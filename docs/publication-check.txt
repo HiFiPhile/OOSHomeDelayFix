@@ -1,0 +1,12 @@
+Publication privacy check — 0.10.5-coloros17
+
+Public identity: dev.hifiphile.ooshomedelayfix; certificate CN=hifiphile.
+The former personal namespace and country metadata were removed. Documentation
+no longer includes the individual device model/ROM build. Anonymous performance
+measurements and the reviewed launcher versions remain as compatibility evidence.
+
+The public APK and source ZIP do not contain private signing keys, signing
+passwords, uploaded screenshots/raw logs, local workspace paths, or the previous
+personal namespace. The separate PRIVATE signing backup contains sensitive keys
+and credentials and must not be published. Debug reports produced later should
+be reviewed independently before sharing.
