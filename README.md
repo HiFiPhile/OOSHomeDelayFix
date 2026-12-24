@@ -11,8 +11,8 @@ third reviewed layout. The Direct Home sequence and existing layouts are unchang
 17.6.3 can queue a controller-finish request until Recents has really started, and
 may drop that queue during cleanup. On this version Direct Home therefore leaves the
 gesture native while the start is pending (`DIRECT_HOME_SKIPPED recents_start_pending`)
-and re-checks at the existing deferred retry. Desktop checks passed; the 17.6.3
-update needs confirmation on a phone.
+and re-checks at the existing deferred retry. Desktop checks passed, and the
+user reports that it works well so far on a phone with 17.6.3.
 
 ## Changes in 0.10.5
 
@@ -86,7 +86,7 @@ ineligible cases retain **unmodified native ColorOS 17 animation**. The OxygenOS
 fallback spring/scroll tuning is not installed on ColorOS 17.
 
 Desktop checks pass for the reviewed APK and adapter fixtures. Earlier builds have
-user-reported success with some native fallbacks. **The 17.5.4 and 17.6.3 layouts and retained PiP guard need device confirmation.** The native finish callback is the launcher's
+user-reported success with some native fallbacks. The user reports that 17.6.3 works well so far. **The 17.5.4 layout and the retained PiP guard still need device confirmation.** The native finish callback is the launcher's
 completion signal; it does not measure Home's first drawn frame or prove that a
 shell transition has visibly finished.
 
@@ -207,6 +207,13 @@ build script requires an existing keystore and does not generate a replacement.
 The public source archive contains no signing key/password, vendor APK or vendor
 source, uploaded screenshot or raw user log. Never publish the separate private
 signing backup. Review any new debug reports before sharing them.
+
+## Releases
+
+Pushing a tag named `v` + the exact `versionName` (for example `v0.10.6-coloros17`)
+makes CI test, build and sign the APK, then publish a GitHub Release with the APK,
+`SHA256SUMS` and that version's "Changes in" section from this file. A tag that does
+not match `versionName`, or a version without such a section, fails without publishing.
 
 ## Validation
 

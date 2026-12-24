@@ -20,6 +20,8 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    outputs:
+      name: ${{ steps.build.outputs.name }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -33,6 +35,10 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
+
+      - name: Check release tag
+        if: github.ref_type == 'tag'
+        run: python3 scripts/release_notes.py "$GITHUB_REF_NAME"
 
       # test_spring_model.py is excluded: it needs a local vendor decompilation.
       - name: Run tests
@@ -119,3 +125,30 @@ jobs:
           name: ${{ steps.build.outputs.name }}
           path: ${{ steps.build.outputs.apk }}
           if-no-files-found: error
+
+  # Only this job can write to the repository, and it never sees the signing key.
+  release:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ needs.build.outputs.name }}
+          path: dist
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/release_notes.py "$GITHUB_REF_NAME" > notes.md
+          (cd dist && sha256sum -- *.apk > SHA256SUMS)
+          gh release create "$GITHUB_REF_NAME" dist/*.apk dist/SHA256SUMS \
+            --verify-tag --title "OOS Home Delay Fix ${GITHUB_REF_NAME#v}" --notes-file notes.md

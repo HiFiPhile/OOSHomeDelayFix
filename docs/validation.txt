@@ -26,11 +26,13 @@ NOT RERUN for this version: offline verification against the 17.3.12, 17.5.4 and
 Package: dev.hifiphile.ooshomedelayfix
 Certificate SHA-256: c1ec35265e5e75e31a2a31815424ae17aba646b7321fe52c9952a0a2c93fb041
 VersionCode: 21 > 20
-APK SHA-256: adccdca924a4ccd20403ba26a3138fd7db1340d47ec7e5e6b3122698a634a698
+Local build APK SHA-256 (the CI release build differs; see its SHA256SUMS):
+adccdca924a4ccd20403ba26a3138fd7db1340d47ec7e5e6b3122698a634a698
 Reviewed 17.6.3 APK SHA-256:
 0e39d5edeb5211f172d388301bd56b2a263a00daa598b7f8f816ce510ddbb438
 
-NOT TESTED: this build on a physical phone, actual PiP/floating-window behavior,
+USER-REPORTED: works well so far on a phone with launcher 17.6.3.
+NOT TESTED: actual PiP/floating-window behavior,
 visual latency, LSPosed injection or Android compositor cleanup.
 The native finish callback and logged Home request do not measure first frame.
 17.6.3 declares minimum SDK 36; the module intentionally permits it only on SDK 37.
